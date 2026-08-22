@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbab Book Portal — Bakrani Road, Larkana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #14233d;
+    --navy-deep: #0d1830;
+    --cream: #f3e3a1;
+    --paper: #fbf6e6;
+    --brown: #4a3527;
+    --gold: #c69a3c;
+    --line: rgba(74,53,39,0.14);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    padding: 22px 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .navrow{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .brandmark{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+  }
+  .brandmark img{
+    height: 46px;
+    width: auto;
+    display:block;
+  }
+  .brandmark span{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    display:none;
+  }
+  .navlinks{
+    display:flex;
+    gap: 10px;
+    flex-wrap:wrap;
+  }
+  .navlinks a{
+    font-size: 0.85rem;
+    font-weight:600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .navlinks a.filled{
+    background: var(--navy);
+    color: var(--cream);
+  }
+  .navlinks a:hover{
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 76px 0 56px;
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-size: 0.78rem;
+    font-weight:700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    color: var(--navy-deep);
+    margin-bottom: 22px;
+  }
+  h1 em{
+    font-style: italic;
+    font-weight: 500;
+    color: var(--brown);
+  }
+  .hero p.lead{
+    font-size: 1.08rem;
+    max-width: 46ch;
+    color: var(--brown);
+    opacity: 0.92;
+    margin-bottom: 30px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    font-weight:700;
+    font-size: 0.92rem;
+    padding: 13px 24px;
+    border-radius: 10px;
+    border: 1.5px solid var(--navy);
+  }
+  .btn-primary{
+    background: var(--navy);
+    color: var(--cream);
+  }
+  .btn-primary:hover{ background: var(--navy-deep); }
+  .btn-ghost{
+    color: var(--navy);
+    background: transparent;
+  }
+  .btn-ghost:hover{ background: rgba(20,35,61,0.06); }
+
+  .hero-logo{
+    display:flex;
+    justify-content:center;
+  }
+  .hero-logo img{
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+  }
+
+  /* ---------- SHELF (signature element) ---------- */
+  .shelf-section{ padding: 10px 0 70px; }
+  .shelf-heading{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--navy-deep);
+    margin-bottom: 26px;
+  }
+  .shelf{
+    display:flex;
+    align-items:flex-end;
+    gap: 10px;
+    height: 210px;
+    border-bottom: 8px solid var(--navy-deep);
+    border-radius: 3px 3px 0 0;
+    padding: 0 4px 0;
+  }
+  .spine{
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border-radius: 5px 5px 0 0;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding-top: 20px;
+    cursor: default;
+    transition: transform 0.22s ease, height 0.22s ease;
+    position: relative;
+    box-shadow: inset -6px 0 10px rgba(0,0,0,0.08);
+  }
+  .spine:hover{ transform: translateY(-10px); }
+  .spine span{
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .spine.s1{ background: var(--navy-deep); color: var(--cream); height: 100%; }
+  .spine.s2{ background: var(--brown); color: var(--cream); height: 88%; }
+  .spine.s3{ background: var(--gold); color: var(--navy-deep); height: 96%; }
+  .spine.s4{ background: var(--navy); color: var(--cream); height: 80%; }
+  .spine.s5{ background: #8a6a3a; color: var(--cream); height: 92%; }
+  .shelf-caption{
+    margin-top: 14px;
+    font-size: 0.88rem;
+    color: var(--brown);
+    opacity: 0.75;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding: 60px 0;
+    border-top: 1px solid var(--line);
+    display:grid;
+    grid-template-columns: 0.4fr 0.6fr;
+    gap: 40px;
+  }
+  .about h2{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    color: var(--navy-deep);
+  }
+  .about p{
+    max-width: 60ch;
+    font-size: 1.02rem;
+  }
+
+  /* ---------- VISIT / CONTACT ---------- */
+  .cards{
+    padding: 10px 0 80px;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .card{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .card .tag{
+    font-size: 0.75rem;
+    font-weight:700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display:block;
+  }
+  .card h3{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--navy-deep);
+    margin-bottom: 14px;
+  }
+  .card p{ font-size: 0.98rem; margin-bottom: 8px; }
+  .card .row{
+    display:flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .card .row a{
+    font-weight:700;
+    font-size: 0.88rem;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+  }
+  .card .row a:hover{ background: var(--navy); color: var(--cream); }
+  .card .row a.filled{ background: var(--navy); color: var(--cream); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 26px 0 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+
+  @media (max-width: 800px){
+    .hero{ grid-template-columns: 1fr; padding-top: 44px; }
+    .hero-logo{ order:-1; }
+    .hero-logo img{ max-width: 220px; }
+    .about{ grid-template-columns: 1fr; }
+    .cards{ grid-template-columns: 1fr; }
+    .shelf{ height: 160px; }
+    .spine span{ font-size: 0.82rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .spine{ transition: none; }
+  }
+
+  a:focus-visible, .spine:focus-visible{
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap navrow">
+    <div class="brandmark">
+      <img src="logo.png" alt="Arbab Book Portal logo">
+      <span>Arbab Book Portal</span>
+    </div>
+    <nav class="navlinks">
+      <a href="#visit">Visit us</a>
+      <a href="https://www.facebook.com/arbabbookportal" target="_blank" rel="noopener">Facebook</a>
+      <a class="filled" href="https://wa.me/923003436261" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero" style="padding:0; max-width:none;">
+    <div>
+      <div class="eyebrow">Bakrani Road, Larkana</div>
+      <h1>Every book has<br>already been <em>loved</em><br>by someone.</h1>
+      <p class="lead">New and used novels, comics, magazines and maps — all under one roof. Browse in-store, or message us and we'll find what you're after.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/923003436261" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        <a class="btn btn-ghost" href="#visit">Get directions</a>
+      </div>
+    </div>
+    <div class="hero-logo">
+      <img src="logo.png" alt="Arbab Book Portal — stack of books logo">
+    </div>
+  </div>
+</section>
+
+<section class="shelf-section">
+  <div class="wrap">
+    <div class="shelf-heading">What's on the shelf</div>
+    <div class="shelf">
+      <div class="spine s1"><span>Novels</span></div>
+      <div class="spine s2"><span>Comics</span></div>
+      <div class="spine s3"><span>Magazines</span></div>
+      <div class="spine s4"><span>Maps</span></div>
+      <div class="spine s5"><span>& more</span></div>
+    </div>
+    <div class="shelf-caption">New arrivals sit next to well-worn copies — that's the whole idea.</div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap" style="display:grid; grid-template-columns:0.4fr 0.6fr; gap:40px; padding:0; max-width:none;">
+    <h2>About the shop</h2>
+    <p>Arbab Book Portal deals in all sorts of new and used novels, books, comics, and magazines, along with maps and more — a stop for readers who want something specific, and for browsers who just want to see what turns up. Shop with us in person or reach out online.</p>
+  </div>
+</section>
+
+<section id="visit" class="cards">
+  <div class="wrap" style="display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:0; max-width:none;">
+    <div class="card">
+      <span class="tag">Location</span>
+      <h3>Find the shop</h3>
+      <p>Bakrani Road</p>
+      <p>Larkana, Sindh</p>
+      <div class="row">
+        <a class="filled" href="https://www.google.com/maps/search/?api=1&query=Arbab+Book+Portal+Bakrani+Road+Larkana" target="_blank" rel="noopener">Open in Maps</a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Get in touch</span>
+      <h3>Say hello</h3>
+      <p>Fastest way to reach us is WhatsApp — ask about stock, prices, or anything you're hunting for.</p>
+      <div class="row">
+        <a href="https://wa.me/923003436261" target="_blank" rel="noopener">WhatsApp: 0300 3436261</a>
+        <a href="https://www.facebook.com/arbabbookportal" target="_blank" rel="noopener">Facebook page</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap navrow" style="padding:0; max-width:none; width:100%;">
+    <span>Arbab Book Portal, Bakrani Road, Larkana</span>
+    <span>Est. shelf for readers, always growing</span>
+  </div>
+</footer>
+
+</body>
+</html>
